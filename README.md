@@ -22,7 +22,6 @@ Il capture les paquets IPv4 circulant sur une interface réseau sélectionnée, 
 - Python 3
 - Scapy
 - Npcap (Windows)
-- Wireshark (validation et observation du trafic)
 
 ## Structure du projet
 
