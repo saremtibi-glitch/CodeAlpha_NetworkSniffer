@@ -27,5 +27,18 @@ Les journaux de capture peuvent contenir des métadonnées sensibles.
 ## Limites
 Outil pédagogique de capture et d'observation IPv4.
 Ce projet n'est pas un système de détection d'intrusion.
+
+## Project Screenshots
+
+1. Project Structure
+"Project Structure" (screenshots/interface_VS_CODE.png)
+
+2. Program Execution
+
+"Program Execution" (screenshots/Execution.png)
+
+3. CSV Results
+
+"CSV Results" (screenshots/resultat_CSV.png)
 ## Auteur
 TIBIKENA Sa-Rém Joseph
