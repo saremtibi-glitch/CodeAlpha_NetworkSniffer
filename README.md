@@ -1,12 +1,12 @@
-CodeAlpha Network Sniffer
+## CodeAlpha Network Sniffer
 
-Présentation
+## Présentation
 
 CodeAlpha Network Sniffer est un analyseur de trafic réseau de base développé en Python avec la bibliothèque Scapy, dans le cadre du programme de stage CodeAlpha – Cyber Security.
 
 Ce projet permet de capturer et d'observer les paquets IPv4 circulant sur une interface réseau sélectionnée, puis d'enregistrer certaines métadonnées pour faciliter leur analyse.
 
-Fonctionnalités
+## Fonctionnalités
 
 - Capture de paquets IPv4 sur une interface réseau sélectionnée.
 - Identification des protocoles TCP, UDP, ICMP et DNS.
@@ -16,14 +16,14 @@ Fonctionnalités
 - Enregistrement des métadonnées dans un fichier CSV.
 - Extraction des requêtes DNS lorsqu'elles sont disponibles.
 
-Technologies utilisées
+## Technologies utilisées
 
 - Python 3
 - Scapy
 - Npcap (Windows)
 - Wireshark (validation et observation du trafic)
 
-Structure du projet
+## Structure du projet
 
 CodeAlpha_NetworkSniffer/
 │
@@ -37,7 +37,7 @@ CodeAlpha_NetworkSniffer/
 ├── requirements.txt
 └── .gitignore
 
-Installation
+## Installation
 
 1. Installer Python 3.
 2. Installer Npcap sous Windows.
@@ -71,7 +71,7 @@ Sélectionner ensuite l'interface réseau souhaitée pour commencer la capture.
 
 Pour arrêter la capture, appuyer sur "Ctrl + C".
 
-Captures d'écran
+## Captures d'écran
 
 1. Project Structure
 
@@ -91,13 +91,13 @@ Cet outil doit être utilisé uniquement sur son propre appareil ou sur un rése
 
 Les journaux de capture peuvent contenir des métadonnées sensibles. Il est donc important de les protéger et d'éviter leur publication sans anonymisation.
 
-Limites
+## Limites
 
 Cet outil est un projet pédagogique destiné à la capture et à l'observation des métadonnées de paquets IPv4.
 
 Il ne constitue pas un système de détection d'intrusion (IDS) et ne réalise pas une analyse approfondie du contenu des communications.
 
-Auteur
+## Auteur
 
 TIBIKENA Sa-Rém Joseph
 
