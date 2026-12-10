@@ -1,10 +1,10 @@
-## CodeAlpha Network Sniffer
+# CodeAlpha Network Sniffer
 
 ## Présentation
 
-CodeAlpha Network Sniffer est un analyseur de trafic réseau de base développé en Python avec la bibliothèque Scapy, dans le cadre du programme de stage CodeAlpha – Cyber Security.
+CodeAlpha Network Sniffer est un analyseur de trafic réseau de base développé en Python avec la bibliothèque Scapy, dans le cadre du programme de stage CodeAlpha – Cyber Security Internship.
 
-Ce projet permet de capturer et d'observer les paquets IPv4 circulant sur une interface réseau sélectionnée, puis d'enregistrer certaines métadonnées pour faciliter leur analyse.
+Il capture les paquets IPv4 circulant sur une interface réseau sélectionnée, affiche leurs principales métadonnées en temps réel et les enregistre dans un fichier CSV pour faciliter leur analyse.
 
 ## Fonctionnalités
 
@@ -12,9 +12,10 @@ Ce projet permet de capturer et d'observer les paquets IPv4 circulant sur une in
 - Identification des protocoles TCP, UDP, ICMP et DNS.
 - Extraction des adresses IP source et destination.
 - Récupération des ports source et destination lorsqu'ils sont disponibles.
-- Affichage des informations des paquets en temps réel dans le terminal.
-- Enregistrement des métadonnées dans un fichier CSV.
 - Extraction des requêtes DNS lorsqu'elles sont disponibles.
+- Affichage des informations des paquets en temps réel dans le terminal.
+- Enregistrement des métadonnées dans `reports/capture_log.csv`.
+- Options en ligne de commande : interface (`-i`), mode silencieux (`-q`), filtre BPF (`-f`).
 
 ## Technologies utilisées
 
@@ -25,77 +26,109 @@ Ce projet permet de capturer et d'observer les paquets IPv4 circulant sur une in
 
 ## Structure du projet
 
+```
 CodeAlpha_NetworkSniffer/
-│
 ├── src/
 │   └── network_sniffer.py
-│
 ├── reports/
 ├── screenshots/
-│
 ├── README.md
 ├── requirements.txt
 └── .gitignore
+```
 
 ## Installation
 
 1. Installer Python 3.
-2. Installer Npcap sous Windows.
+2. Installer Npcap sous Windows (sous Linux, lancer le programme avec les droits root).
 3. Cloner le dépôt :
 
-git clone https://github.com/saremtibi-glitch/CodeAlpha_NetworkSniffer.git
+   ```bash
+   git clone https://github.com/saremtibi-glitch/CodeAlpha_NetworkSniffer.git
+   ```
 
 4. Accéder au dossier :
 
-cd CodeAlpha_NetworkSniffer
+   ```bash
+   cd CodeAlpha_NetworkSniffer
+   ```
 
 5. Créer un environnement virtuel :
 
-python -m venv .venv
+   ```bash
+   python -m venv .venv
+   ```
 
 6. Activer l'environnement virtuel sous Windows :
 
-.venv\Scripts\activate
+   ```bash
+   .venv\Scripts\activate
+   ```
 
 7. Installer les dépendances :
 
-python -m pip install -r requirements.txt
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-Exécution
+## Exécution
 
-Lancer le programme avec :
+Lancer le programme (en administrateur sous Windows) :
 
+```bash
 python src/network_sniffer.py
+```
 
-Sélectionner ensuite l'interface réseau souhaitée pour commencer la capture.
+Autres exemples :
 
-Pour arrêter la capture, appuyer sur "Ctrl + C".
+```bash
+python src/network_sniffer.py -q                  # sans affichage console (plus rapide)
+python src/network_sniffer.py -f "udp port 53"    # filtre BPF personnalisé
+```
+
+Pour arrêter la capture, appuyer sur `Ctrl + C`.
+
+## Choix de l'interface réseau
+
+Au lancement, le programme affiche la liste des interfaces détectées par Scapy.
+
+- Choisir l'interface correspondant à la **carte Wi-Fi ou Ethernet active**.
+- Appuyer sur **Entrée** pour utiliser l'interface par défaut.
+- Les autres interfaces (loopback, VPN, Bluetooth, machines virtuelles) sont souvent inactives : elles ne capturent aucun trafic ou des trafics inhabituels.
+
+> Le numéro de l'interface dépend de chaque machine. Sur mon PC de test, la bonne interface était la numéro 6.
+
+## Dépannage
+
+- **Aucun paquet capturé** : essayer une autre interface, et générer du trafic (ouvrir une page web, `ping` d'un site).
+- **Ctrl + C sans effet immédiat (Windows)** : l'arrêt peut attendre le prochain paquet. Générer un peu de trafic.
+- **Permission refusée** : relancer le terminal en administrateur et vérifier que Npcap est installé.
 
 ## Captures d'écran
 
-1. Project Structure
+**Structure du projet**
 
-"Project Structure" (screenshots/interface_VS_CODE.png)
+![Project Structure](screenshots/interface_VS_CODE.png)
 
-2. Program Execution
+**Exécution du programme**
 
-"Program Execution" (screenshots/Execution.png)
+![Program Execution](screenshots/Execution.png)
 
-3. CSV Results
+**Résultats CSV**
 
-"CSV Results" (screenshots/resultat_CSV.png)
+![CSV Results](screenshots/resultat_CSV.png)
 
-Utilisation responsable
+## Utilisation responsable
 
 Cet outil doit être utilisé uniquement sur son propre appareil ou sur un réseau pour lequel une autorisation explicite a été obtenue.
 
-Les journaux de capture peuvent contenir des métadonnées sensibles. Il est donc important de les protéger et d'éviter leur publication sans anonymisation.
+Seules les métadonnées sont enregistrées, jamais le contenu des paquets. Les journaux de capture peuvent toutefois contenir des informations sensibles (adresses IP, domaines visités) : il est important de les protéger et d'éviter leur publication sans anonymisation.
 
 ## Limites
 
 Cet outil est un projet pédagogique destiné à la capture et à l'observation des métadonnées de paquets IPv4.
 
-Il ne constitue pas un système de détection d'intrusion (IDS) et ne réalise pas une analyse approfondie du contenu des communications.
+Il ne constitue pas un système de détection d'intrusion (IDS) et ne réalise pas d'analyse approfondie du contenu des communications.
 
 ## Auteur
 
